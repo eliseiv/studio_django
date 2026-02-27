@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Космическое агентство{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark site-navbar" id="siteNavbar">
+  <div class="container px-3 px-lg-4">
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#headerNav" aria-controls="headerNav" aria-expanded="false" aria-label="Меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand py-0" href="/">
+      <img src="{% static 'img/nasa-logo.png' %}" alt="NASA" width="88" height="40" class="d-block">
+    </a>
+    <div class="collapse navbar-collapse justify-content-center" id="headerNav">
+      <ul class="navbar-nav nav-site">
+        <li class="nav-item"><a class="nav-link px-3 text-white text-uppercase" href="#advantages">Преимущества</a></li>
+        <li class="nav-item"><a class="nav-link px-3 text-white text-uppercase" href="#photos">Фотографии</a></li>
+      </ul>
+    </div>
+    <a href="/admin/" class="btn btn-danger btn-site-login ms-auto">Вход</a>
+  </div>
+</nav>
+
+
+<section class="section-hero py-5" id="advantages">
+  <div class="container px-3 px-lg-4">
+    <div class="hero-text text-center mb-5 mb-lg-4">
+      <h1 class="display-4 fw-bold text-white mb-3">Космическое агентство</h1>
+      <p class="text-light mx-auto hero-desc">
+        Национальное управление по аэронавтике и исследованию космического
+        пространства — ведомство, относящееся к федеральному правительству
+        США и подчиняющееся непосредственно президенту США.
+      </p>
+    </div>
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6 order-lg-1 order-2">
+        <img src="{% static 'img/earth.jpeg' %}" alt="Планета Земля" class="img-fluid rounded earth-photo w-100">
+      </div>
+      <div class="col-lg-6 order-lg-2 order-1">
+        <div class="row g-3 g-md-4">
+          <div class="col-6">
+            <div class="d-flex flex-column align-items-center text-center">
+              <i class="bi bi-rocket-takeoff adv-icon"></i>
+              <span class="adv-text">Спейс шаттлы — пилотируемые корабли</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex flex-column align-items-center text-center">
+              <i class="bi bi-binoculars adv-icon"></i>
+              <span class="adv-text">Лучшее телескопическое оборудование</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex flex-column align-items-center text-center">
+              <i class="bi bi-moon-stars adv-icon"></i>
+              <span class="adv-text">Исследовательские станции на Луне — шаг к новым открытиям!</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex flex-column align-items-center text-center">
+              <i class="bi bi-trophy adv-icon"></i>
+              <span class="adv-text">Золотая медаль по научным исследованиям</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section-slider py-5" id="photos">
+  <div class="container px-3 px-lg-4">
+    <h2 class="text-center fw-bold text-white mb-4 mb-md-5 slider-title">Фотографии</h2>
+
+    {% if slides %}
+
+    <div class="photos-block mx-auto">
+
+      <div id="sliderMain" class="mb-3">
+        {% for slide in slides %}
+        <div class="slide-item">
+          <a href="{{ slide.image.url }}"
+             class="glightbox"
+             data-gallery="nasa"
+             data-description="{{ slide.title }}">
+            <img src="{{ slide.image.url }}"
+                 alt="{{ slide.title }}"
+                 class="slide-main-img img-fluid rounded w-100">
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="thumbs-row position-relative d-flex align-items-center justify-content-center">
+        <button class="btn btn-danger rounded-circle thumb-arrow d-none d-md-flex" id="btnPrev" aria-label="Назад">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <div class="thumbs-slider-wrap flex-grow-1 overflow-hidden">
+          <div id="sliderNav">
+            {% for slide in slides %}
+            <div class="thumb-item">
+              <img src="{{ slide.image.url }}"
+                   alt="{{ slide.title }}"
+                   class="thumb-img img-fluid rounded">
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        <button class="btn btn-danger rounded-circle thumb-arrow d-none d-md-flex" id="btnNext" aria-label="Вперёд">
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="d-flex flex-column align-items-center gap-3 py-4 text-center slider-empty">
+      <i class="bi bi-images slider-empty-icon"></i>
+      <p class="mb-0">
+        Фотографии ещё не добавлены.<br>
+        Загрузите их через <a href="/admin/slider/slideritem/">панель администратора</a>.
+      </p>
+    </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

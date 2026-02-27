@@ -1,0 +1,194 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #0D0F12;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+.site-navbar,
+.site-navbar.bg-dark {
+  height: 80px;
+  background-color: #17191D !important;
+  background: #17191D !important;
+  --bs-navbar-color: #FFFFFF;
+  --bs-navbar-hover-color: rgba(255, 255, 255, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.site-navbar .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.nav-site .nav-link {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase !important;
+  color: #FFFFFF !important;
+}
+.nav-site .nav-link:hover {
+  opacity: 0.65;
+  color: #FFFFFF !important;
+}
+
+.btn-site-login {
+  width: 88px;
+  height: 40px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: #FF342B !important;
+  border-color: #FF342B !important;
+}
+.btn-site-login:hover {
+  background-color: #d92a22 !important;
+  border-color: #d92a22 !important;
+  color: #fff;
+}
+
+.section-hero {
+  background: #0D0F12;
+  padding-top: 140px;
+  padding-bottom: 60px;
+}
+@media (max-width: 640px) {
+  .section-hero { padding-top: 100px; padding-bottom: 40px; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .section-hero { padding-top: 120px; }
+}
+
+.section-hero .display-4 {
+  font-size: 48px;
+  line-height: 1.15;
+}
+@media (max-width: 640px) {
+  .section-hero .display-4 { font-size: 28px; }
+}
+
+.hero-desc {
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #C3CDDD;
+}
+@media (max-width: 640px) {
+  .hero-desc { font-size: 14px; }
+}
+
+.earth-photo {
+  height: 420px;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .earth-photo { height: auto; aspect-ratio: 4 / 3; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .earth-photo { height: 340px; }
+}
+
+.adv-icon {
+  font-size: 48px;
+  color: #4a90e2;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.adv-text {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  max-width: 150px;
+}
+@media (max-width: 640px) {
+  .adv-icon { font-size: 40px; }
+}
+
+.section-slider {
+  background: #1F242C;
+}
+
+.slider-title {
+  font-size: 48px;
+  line-height: 1.15;
+}
+@media (max-width: 640px) {
+  .slider-title { font-size: 28px; }
+}
+
+.photos-block {
+  width: min(calc(80vw - 176px), 100%);
+  min-width: 280px;
+}
+
+.slide-item { outline: none; }
+
+.slide-main-img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.thumbs-row {
+  position: relative;
+}
+
+.thumb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#btnPrev { left: -60px; }
+#btnNext { right: -60px; }
+@media (min-width: 641px) and (max-width: 1024px) {
+  #btnPrev { left: -44px; }
+  #btnNext { right: -44px; }
+}
+
+#sliderNav { margin: 0 -4px; }
+.thumb-item {
+  padding: 0 4px;
+  outline: none;
+  cursor: pointer;
+}
+.thumb-img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 2px solid transparent;
+  opacity: 0.55;
+  transition: opacity .25s, border-color .25s;
+}
+.thumb-item.slick-center .thumb-img {
+  opacity: 1;
+  border-color: #FFFFFF;
+}
+.thumb-item:hover .thumb-img { opacity: .8; }
+
+.slider-empty {
+  color: rgba(255, 255, 255, 0.35);
+}
+.slider-empty-icon { font-size: 56px; }
+.slider-empty a {
+  color: #FF342B;
+  text-decoration: none;
+}
+.slider-empty a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .photos-block { width: 100%; }
+}
+
+.glightbox-clean .ginner-container { background: #000 !important; }
+.glightbox-clean .gslide-description { background: rgba(0, 0, 0, 0.85) !important; }
+.glightbox-clean .gdesc-inner { padding: 10px 20px; }
+.glightbox-clean .gslide-desc-title { color: #fff !important; font-family: 'Montserrat', sans-serif; font-size: 13px; margin: 0; }
+.goverlay { background: rgba(0, 0, 0, 0.96) !important; }

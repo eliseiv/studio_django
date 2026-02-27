@@ -1,0 +1,11 @@
+Django==5.2
+mysqlclient==2.2.8
+django-filer==3.4.4
+django-admin-sortable2==2.2.4
+Pillow==12.1.1
+python-dotenv==1.0.1
+easy-thumbnails==2.10.1
+django-mptt==0.16.0
+gunicorn==22.0.0
+whitenoise==6.7.0
+requests==2.32.3
